@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine On
+
+# Chặn truy cập trực tiếp vào mã nguồn và file nhạy cảm
+RewriteRule ^(app|core|config|lib)(/|$) - [F,L]
+RewriteRule ^(routes\.php|.*\.sql|.*\.md)$ - [F,L]
+RewriteRule ^(Dockerfile|docker-compose\.yml|\.env.*|\.git.*|\.docker.*)(/|$) - [F,L]
+
+# File tĩnh có thật (css, js, ảnh) thì trả về luôn,
+# còn lại mọi đường dẫn đều chuyển vào index.php để Router xử lý
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

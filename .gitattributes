@@ -1,0 +1,3 @@
+# Luôn dùng LF để file chạy trong container Linux giống nhau trên mọi máy
+* text=auto eol=lf
+*.png binary

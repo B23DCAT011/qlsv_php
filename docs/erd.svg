@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" class="erd" role="img" aria-labelledby="erd-title erd-desc">
+<title id="erd-title">Sơ đồ quan hệ thực thể CSDL qlsv_db</title>
+<desc id="erd-desc">6 bảng: lop, sinhvien, mon_hoc, diem, taikhoan, email_log. Một lớp có nhiều sinh viên; một sinh viên có nhiều điểm; một môn học có nhiều điểm; một sinh viên có tối đa một tài khoản; một sinh viên có nhiều dòng nhật ký gửi mail.</desc>
+<style>
+.erd { font-family: var(--erd-sans, "Segoe UI", system-ui, -apple-system, sans-serif); }
+.erd .bg { fill: var(--erd-bg, #ffffff); }
+.erd .ttl { fill: var(--erd-fg, #1b2430); font-size: 20px; font-weight: 700; }
+.erd .sub { fill: var(--erd-muted, #667385); font-size: 13px; }
+.erd .box { fill: var(--erd-box, #ffffff); stroke: var(--erd-stroke, #c3ccd8); stroke-width: 1.2; }
+.erd .head { fill: var(--erd-head, #1f4e79); }
+.erd .tname { fill: var(--erd-head-fg, #ffffff); font-size: 15px; font-weight: 700; font-family: var(--erd-mono, "Cascadia Mono", Consolas, monospace); }
+.erd .tcap { fill: var(--erd-head-fg2, #c9dcef); font-size: 12px; }
+.erd .zebra { fill: var(--erd-zebra, #f4f7fb); }
+.erd .col { fill: var(--erd-fg, #1b2430); font-size: 13px; font-family: var(--erd-mono, "Cascadia Mono", Consolas, monospace); }
+.erd .col.key { font-weight: 700; }
+.erd .typ { fill: var(--erd-muted, #667385); font-size: 11.5px; font-family: var(--erd-mono, "Cascadia Mono", Consolas, monospace); }
+.erd .note { fill: var(--erd-muted, #667385); font-size: 11.5px; font-style: italic; font-family: var(--erd-mono, "Cascadia Mono", Consolas, monospace); }
+.erd .sep { stroke: var(--erd-stroke, #c3ccd8); stroke-width: 1; stroke-dasharray: 3 3; }
+.erd .b { font-size: 9.5px; font-weight: 700; font-family: var(--erd-sans, "Segoe UI", system-ui, sans-serif); }
+.erd .b-PK rect { fill: var(--erd-pk, #f6d77a); } .erd .b-PK text { fill: var(--erd-pk-fg, #5a4300); }
+.erd .b-FK rect { fill: var(--erd-fk, #d3e3f6); } .erd .b-FK text { fill: var(--erd-fk-fg, #1f4e79); }
+.erd .b-UQ rect { fill: var(--erd-uq, #dcebd2); } .erd .b-UQ text { fill: var(--erd-uq-fg, #2f5d1d); }
+.erd .b-GC rect { fill: var(--erd-gc, #e9e0f5); } .erd .b-GC text { fill: var(--erd-gc-fg, #553484); }
+.erd .edge { fill: none; stroke: var(--erd-line, #4b5664); stroke-width: 1.6; }
+.erd .mk { fill: none; stroke: var(--erd-line, #4b5664); stroke-width: 1.6; }
+.erd .mk-o { fill: var(--erd-bg, #ffffff); stroke: var(--erd-line, #4b5664); stroke-width: 1.6; }
+.erd .lbl { fill: var(--erd-fg, #1b2430); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--erd-bg, #ffffff); stroke-width: 5px; stroke-linejoin: round; }
+.erd .lbl2 { fill: var(--erd-muted, #667385); font-size: 11px; paint-order: stroke; stroke: var(--erd-bg, #ffffff); stroke-width: 5px; stroke-linejoin: round; }
+.erd .lg { fill: var(--erd-fg, #1b2430); font-size: 12px; }
+.erd .lg-box { fill: none; stroke: var(--erd-stroke, #c3ccd8); stroke-width: 1; }
+</style>
+<defs>
+  <marker id="one" viewBox="-22 -10 24 20" refX="0" refY="0" markerWidth="24" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path class="mk" d="M-7,-7 V7 M-13,-7 V7"/>
+  </marker>
+  <marker id="many0" viewBox="-26 -10 28 20" refX="0" refY="0" markerWidth="28" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path class="mk" d="M-12,0 L0,-7 M-12,0 L0,0 M-12,0 L0,7"/>
+    <circle class="mk-o" cx="-18" cy="0" r="4"/>
+  </marker>
+  <marker id="zero1" viewBox="-26 -10 28 20" refX="0" refY="0" markerWidth="28" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path class="mk" d="M-8,-7 V7"/>
+    <circle class="mk-o" cx="-16" cy="0" r="4"/>
+  </marker>
+</defs>
+<rect class="bg" x="0" y="0" width="1200" height="900"/>
+<text class="ttl" x="40" y="38">CSDL qlsv_db</text>
+<text class="sub" x="190" y="38">Hệ thống quản lý sinh viên · 6 bảng · MySQL / MariaDB (InnoDB, utf8mb4)</text>
+<path class="edge" d="M310,123.0 H365 V305.0 H420" marker-start="url(#one)" marker-end="url(#many0)"/>
+<rect class="bg" x="332.6" y="198.0" width="64.8" height="34" rx="3"/>
+<text class="lbl" x="365" y="212.0" text-anchor="middle">1 : N</text>
+<text class="lbl2" x="365" y="227.0" text-anchor="middle">RESTRICT</text>
+<path class="edge" d="M720,123.0 H790 V149.0 H860" marker-start="url(#one)" marker-end="url(#many0)"/>
+<rect class="bg" x="760.9" y="79.0" width="58.199999999999996" height="34" rx="3"/>
+<text class="lbl" x="790" y="109.0" text-anchor="middle">1 : N</text>
+<text class="lbl2" x="790" y="95.0" text-anchor="middle">CASCADE</text>
+<path class="edge" d="M860,533.0 H820 V175.0 H860" marker-start="url(#one)" marker-end="url(#many0)"/>
+<rect class="bg" x="787.6" y="447.0" width="64.8" height="34" rx="3"/>
+<text class="lbl" x="820" y="461.0" text-anchor="middle">1 : N</text>
+<text class="lbl2" x="820" y="476.0" text-anchor="middle">RESTRICT</text>
+<path class="edge" d="M570.0,328 V440" marker-start="url(#one)" marker-end="url(#zero1)"/>
+<text class="lbl" x="584.0" y="382.0">1 : 0..1</text>
+<text class="lbl2" x="584.0" y="398.0">CASCADE · ma_sv</text>
+<path class="edge" d="M470,328 V409 H340" marker-start="url(#zero1)" marker-end="url(#many0)"/>
+<text class="lbl" x="405" y="387" text-anchor="middle">1 : N</text>
+<text class="lbl2" x="405" y="401" text-anchor="middle">CASCADE</text>
+<g class="table" id="t-lop">
+<rect class="box" x="40" y="70" width="270" height="154" rx="6"/>
+<path class="head" d="M40,110 V76 a6,6 0 0 1 6,-6 H304 a6,6 0 0 1 6,6 V110 Z"/>
+<text class="tname" x="54" y="96">lop</text>
+<text class="tcap" x="296" y="96" text-anchor="end">Lớp</text>
+<g class="b b-PK"><rect x="50" y="115.0" width="22" height="16" rx="3"/><text x="61" y="126.5" text-anchor="middle">PK</text></g>
+<text class="col key" x="104" y="127.5">ma_lop</text>
+<text class="typ" x="298" y="127.0" text-anchor="end">VARCHAR(10)</text>
+<rect class="zebra" x="41" y="136" width="268" height="26"/>
+<text class="col" x="104" y="153.5">ten_lop</text>
+<text class="typ" x="298" y="153.0" text-anchor="end">VARCHAR(100)</text>
+<text class="col" x="104" y="179.5">nganh</text>
+<text class="typ" x="298" y="179.0" text-anchor="end">VARCHAR(100)</text>
+<rect class="zebra" x="41" y="188" width="268" height="26"/>
+<text class="col" x="104" y="205.5">nam_nhap_hoc</text>
+<text class="typ" x="298" y="205.0" text-anchor="end">INT</text>
+</g>
+<g class="table" id="t-sinhvien">
+<rect class="box" x="420" y="70" width="300" height="258" rx="6"/>
+<path class="head" d="M420,110 V76 a6,6 0 0 1 6,-6 H714 a6,6 0 0 1 6,6 V110 Z"/>
+<text class="tname" x="434" y="96">sinhvien</text>
+<text class="tcap" x="706" y="96" text-anchor="end">Sinh viên</text>
+<g class="b b-PK"><rect x="430" y="115.0" width="22" height="16" rx="3"/><text x="441" y="126.5" text-anchor="middle">PK</text></g>
+<text class="col key" x="484" y="127.5">ma_sv</text>
+<text class="typ" x="708" y="127.0" text-anchor="end">VARCHAR(10)</text>
+<rect class="zebra" x="421" y="136" width="298" height="26"/>
+<text class="col" x="484" y="153.5">ho_ten</text>
+<text class="typ" x="708" y="153.0" text-anchor="end">VARCHAR(100)</text>
+<text class="col" x="484" y="179.5">ngay_sinh</text>
+<text class="typ" x="708" y="179.0" text-anchor="end">DATE</text>
+<rect class="zebra" x="421" y="188" width="298" height="26"/>
+<text class="col" x="484" y="205.5">gioi_tinh</text>
+<text class="typ" x="708" y="205.0" text-anchor="end">ENUM</text>
+<g class="b b-UQ"><rect x="430" y="219.0" width="22" height="16" rx="3"/><text x="441" y="230.5" text-anchor="middle">UQ</text></g>
+<text class="col" x="484" y="231.5">email</text>
+<text class="typ" x="708" y="231.0" text-anchor="end">VARCHAR(100)</text>
+<rect class="zebra" x="421" y="240" width="298" height="26"/>
+<text class="col" x="484" y="257.5">so_dt</text>
+<text class="typ" x="708" y="257.0" text-anchor="end">VARCHAR(15)</text>
+<text class="col" x="484" y="283.5">dia_chi</text>
+<text class="typ" x="708" y="283.0" text-anchor="end">VARCHAR(200)</text>
+<rect class="zebra" x="421" y="292" width="298" height="26"/>
+<g class="b b-FK"><rect x="430" y="297.0" width="22" height="16" rx="3"/><text x="441" y="308.5" text-anchor="middle">FK</text></g>
+<text class="col" x="484" y="309.5">ma_lop</text>
+<text class="typ" x="708" y="309.0" text-anchor="end">VARCHAR(10)</text>
+</g>
+<g class="table" id="t-diem">
+<rect class="box" x="860" y="70" width="300" height="282" rx="6"/>
+<path class="head" d="M860,110 V76 a6,6 0 0 1 6,-6 H1154 a6,6 0 0 1 6,6 V110 Z"/>
+<text class="tname" x="874" y="96">diem</text>
+<text class="tcap" x="1146" y="96" text-anchor="end">Điểm</text>
+<g class="b b-PK"><rect x="870" y="115.0" width="22" height="16" rx="3"/><text x="881" y="126.5" text-anchor="middle">PK</text></g>
+<text class="col key" x="924" y="127.5">id</text>
+<text class="typ" x="1148" y="127.0" text-anchor="end">INT AI</text>
+<rect class="zebra" x="861" y="136" width="298" height="26"/>
+<g class="b b-FK"><rect x="870" y="141.0" width="22" height="16" rx="3"/><text x="881" y="152.5" text-anchor="middle">FK</text></g>
+<text class="col" x="924" y="153.5">ma_sv</text>
+<text class="typ" x="1148" y="153.0" text-anchor="end">VARCHAR(10)</text>
+<g class="b b-FK"><rect x="870" y="167.0" width="22" height="16" rx="3"/><text x="881" y="178.5" text-anchor="middle">FK</text></g>
+<text class="col" x="924" y="179.5">ma_mh</text>
+<text class="typ" x="1148" y="179.0" text-anchor="end">VARCHAR(10)</text>
+<rect class="zebra" x="861" y="188" width="298" height="26"/>
+<text class="col" x="924" y="205.5">hoc_ky</text>
+<text class="typ" x="1148" y="205.0" text-anchor="end">VARCHAR(10)</text>
+<text class="col" x="924" y="231.5">diem_chuyen_can</text>
+<text class="typ" x="1148" y="231.0" text-anchor="end">DECIMAL(4,2)</text>
+<rect class="zebra" x="861" y="240" width="298" height="26"/>
+<text class="col" x="924" y="257.5">diem_giua_ky</text>
+<text class="typ" x="1148" y="257.0" text-anchor="end">DECIMAL(4,2)</text>
+<text class="col" x="924" y="283.5">diem_cuoi_ky</text>
+<text class="typ" x="1148" y="283.0" text-anchor="end">DECIMAL(4,2)</text>
+<rect class="zebra" x="861" y="292" width="298" height="26"/>
+<g class="b b-GC"><rect x="870" y="297.0" width="22" height="16" rx="3"/><text x="881" y="308.5" text-anchor="middle">GC</text></g>
+<text class="col" x="924" y="309.5">diem_tong</text>
+<text class="typ" x="1148" y="309.0" text-anchor="end">DECIMAL(4,2)</text>
+<line class="sep" x1="870" y1="320" x2="1150" y2="320"/>
+<text class="note" x="872" y="336">UNIQUE (ma_sv, ma_mh, hoc_ky)</text>
+</g>
+<g class="table" id="t-mon_hoc">
+<rect class="box" x="860" y="480" width="300" height="128" rx="6"/>
+<path class="head" d="M860,520 V486 a6,6 0 0 1 6,-6 H1154 a6,6 0 0 1 6,6 V520 Z"/>
+<text class="tname" x="874" y="506">mon_hoc</text>
+<text class="tcap" x="1146" y="506" text-anchor="end">Môn học</text>
+<g class="b b-PK"><rect x="870" y="525.0" width="22" height="16" rx="3"/><text x="881" y="536.5" text-anchor="middle">PK</text></g>
+<text class="col key" x="924" y="537.5">ma_mh</text>
+<text class="typ" x="1148" y="537.0" text-anchor="end">VARCHAR(10)</text>
+<rect class="zebra" x="861" y="546" width="298" height="26"/>
+<text class="col" x="924" y="563.5">ten_mh</text>
+<text class="typ" x="1148" y="563.0" text-anchor="end">VARCHAR(100)</text>
+<text class="col" x="924" y="589.5">so_tin_chi</text>
+<text class="typ" x="1148" y="589.0" text-anchor="end">INT</text>
+</g>
+<g class="table" id="t-taikhoan">
+<rect class="box" x="420" y="440" width="300" height="232" rx="6"/>
+<path class="head" d="M420,480 V446 a6,6 0 0 1 6,-6 H714 a6,6 0 0 1 6,6 V480 Z"/>
+<text class="tname" x="434" y="466">taikhoan</text>
+<text class="tcap" x="706" y="466" text-anchor="end">Tài khoản</text>
+<g class="b b-PK"><rect x="430" y="485.0" width="22" height="16" rx="3"/><text x="441" y="496.5" text-anchor="middle">PK</text></g>
+<text class="col key" x="484" y="497.5">id</text>
+<text class="typ" x="708" y="497.0" text-anchor="end">INT AI</text>
+<rect class="zebra" x="421" y="506" width="298" height="26"/>
+<g class="b b-UQ"><rect x="430" y="511.0" width="22" height="16" rx="3"/><text x="441" y="522.5" text-anchor="middle">UQ</text></g>
+<text class="col" x="484" y="523.5">username</text>
+<text class="typ" x="708" y="523.0" text-anchor="end">VARCHAR(50)</text>
+<text class="col" x="484" y="549.5">password</text>
+<text class="typ" x="708" y="549.0" text-anchor="end">VARCHAR(255)</text>
+<rect class="zebra" x="421" y="558" width="298" height="26"/>
+<text class="col" x="484" y="575.5">role</text>
+<text class="typ" x="708" y="575.0" text-anchor="end">ENUM</text>
+<g class="b b-FK"><rect x="430" y="589.0" width="22" height="16" rx="3"/><text x="441" y="600.5" text-anchor="middle">FK</text></g>
+<g class="b b-UQ"><rect x="455" y="589.0" width="22" height="16" rx="3"/><text x="466" y="600.5" text-anchor="middle">UQ</text></g>
+<text class="col" x="484" y="601.5">ma_sv</text>
+<text class="typ" x="708" y="601.0" text-anchor="end">VARCHAR(10)</text>
+<rect class="zebra" x="421" y="610" width="298" height="26"/>
+<text class="col" x="484" y="627.5">doi_mat_khau</text>
+<text class="typ" x="708" y="627.0" text-anchor="end">TINYINT(1)</text>
+<text class="col" x="484" y="653.5">created_at</text>
+<text class="typ" x="708" y="653.0" text-anchor="end">DATETIME</text>
+</g>
+<g class="table" id="t-email_log">
+<rect class="box" x="40" y="330" width="300" height="310" rx="6"/>
+<path class="head" d="M40,370 V336 a6,6 0 0 1 6,-6 H334 a6,6 0 0 1 6,6 V370 Z"/>
+<text class="tname" x="54" y="356">email_log</text>
+<text class="tcap" x="326" y="356" text-anchor="end">Nhật ký gửi mail</text>
+<g class="b b-PK"><rect x="50" y="375.0" width="22" height="16" rx="3"/><text x="61" y="386.5" text-anchor="middle">PK</text></g>
+<text class="col key" x="104" y="387.5">id</text>
+<text class="typ" x="328" y="387.0" text-anchor="end">INT AI</text>
+<rect class="zebra" x="41" y="396" width="298" height="26"/>
+<g class="b b-FK"><rect x="50" y="401.0" width="22" height="16" rx="3"/><text x="61" y="412.5" text-anchor="middle">FK</text></g>
+<text class="col" x="104" y="413.5">ma_sv</text>
+<text class="typ" x="328" y="413.0" text-anchor="end">VARCHAR(10)</text>
+<text class="col" x="104" y="439.5">email</text>
+<text class="typ" x="328" y="439.0" text-anchor="end">VARCHAR(100)</text>
+<rect class="zebra" x="41" y="448" width="298" height="26"/>
+<text class="col" x="104" y="465.5">tieu_de</text>
+<text class="typ" x="328" y="465.0" text-anchor="end">VARCHAR(200)</text>
+<text class="col" x="104" y="491.5">hoc_ky</text>
+<text class="typ" x="328" y="491.0" text-anchor="end">VARCHAR(10)</text>
+<rect class="zebra" x="41" y="500" width="298" height="26"/>
+<text class="col" x="104" y="517.5">trang_thai</text>
+<text class="typ" x="328" y="517.0" text-anchor="end">ENUM</text>
+<text class="col" x="104" y="543.5">loi</text>
+<text class="typ" x="328" y="543.0" text-anchor="end">VARCHAR(500)</text>
+<rect class="zebra" x="41" y="552" width="298" height="26"/>
+<text class="col" x="104" y="569.5">gui_boi</text>
+<text class="typ" x="328" y="569.0" text-anchor="end">VARCHAR(50)</text>
+<text class="col" x="104" y="595.5">created_at</text>
+<text class="typ" x="328" y="595.0" text-anchor="end">DATETIME</text>
+<line class="sep" x1="50" y1="612" x2="330" y2="612"/>
+<text class="note" x="52" y="628">ma_sv NULL = mail gửi thử</text>
+</g>
+<g class="legend" transform="translate(820,196)"><rect class="lg-box" x="40" y="440" width="330" height="236" rx="6"/>
+<text class="lg" x="54" y="464" font-weight="700">Chú thích</text>
+<g class="b b-PK"><rect x="54" y="482" width="22" height="16" rx="3"/><text x="65" y="493.5" text-anchor="middle">PK</text></g>
+<text class="lg" x="86" y="494">Khóa chính</text>
+<g class="b b-FK"><rect x="54" y="506" width="22" height="16" rx="3"/><text x="65" y="517.5" text-anchor="middle">FK</text></g>
+<text class="lg" x="86" y="518">Khóa ngoại</text>
+<g class="b b-UQ"><rect x="54" y="530" width="22" height="16" rx="3"/><text x="65" y="541.5" text-anchor="middle">UQ</text></g>
+<text class="lg" x="86" y="542">Duy nhất (UNIQUE)</text>
+<g class="b b-GC"><rect x="54" y="554" width="22" height="16" rx="3"/><text x="65" y="565.5" text-anchor="middle">GC</text></g>
+<text class="lg" x="86" y="566">Cột tự tính (generated column)</text>
+<path class="edge" d="M54,590 H104" marker-end="url(#one)"/>
+<text class="lg" x="118" y="594">Một (bắt buộc)</text>
+<path class="edge" d="M54,616 H104" marker-end="url(#many0)"/>
+<text class="lg" x="118" y="620">Không hoặc nhiều</text>
+<path class="edge" d="M54,642 H104" marker-end="url(#zero1)"/>
+<text class="lg" x="118" y="646">Không hoặc một</text>
+</g>
+</svg>

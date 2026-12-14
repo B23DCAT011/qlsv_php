@@ -1,0 +1,55 @@
+# Chạy toàn bộ hệ thống bằng 1 lệnh:   docker compose up -d --build
+#   Web:        http://localhost:8080/qlsv
+#   phpMyAdmin: http://localhost:8081   (user: root / mật khẩu: root)
+# Dừng:                                  docker compose down
+# Xóa sạch CSDL để import lại từ đầu:     docker compose down -v
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html/qlsv
+    environment:
+      DB_HOST: db
+      DB_NAME: qlsv_db
+      DB_USER: root
+      DB_PASS: root
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    # XAMPP dùng MariaDB nên dùng MariaDB ở đây để hành vi giống máy dev
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      TZ: Asia/Ho_Chi_Minh
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+      # Chỉ chạy lần đầu (khi volume db_data còn trống), theo thứ tự tên file
+      - ./database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
+      - ./database_demo_canh_bao.sql:/docker-entrypoint-initdb.d/02-demo-canh-bao.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - db
+
+volumes:
+  db_data:

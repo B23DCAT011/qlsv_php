@@ -1,0 +1,3 @@
+# Dockerfile không COPY gì từ thư mục dự án (code được mount lúc chạy)
+# nên không gửi file nào vào build context, tránh lộ config/mail.php
+*
